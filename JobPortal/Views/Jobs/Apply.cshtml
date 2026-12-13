@@ -1,0 +1,70 @@
+@model ApplyViewModel
+@{
+    ViewData["Title"] = "Apply - " + Model.JobTitle;
+}
+
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a asp-action="Index">Jobs</a></li>
+                <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.JobId">@Model.JobTitle</a></li>
+                <li class="breadcrumb-item active">Apply</li>
+            </ol>
+        </nav>
+        <h1>Apply for @Model.JobTitle</h1>
+        <p class="mb-0">at @Model.Company</p>
+    </div>
+</div>
+
+<div class="container overlap" style="max-width:760px">
+    <div class="panel">
+        <div class="d-flex align-items-center gap-3 mb-4 pb-4 border-bottom">
+            <div class="company-logo" style="background:@UiHelper.LogoGradient(Model.Company ?? "")">@UiHelper.Initials(Model.Company ?? "")</div>
+            <div>
+                <div class="fw-bold">@Model.JobTitle</div>
+                <small class="text-muted">Applying as <strong>@User.Identity?.Name</strong></small>
+            </div>
+        </div>
+
+        <form asp-action="Apply" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="JobId" />
+            <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
+
+            <div class="mb-4">
+                <label asp-for="Phone" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white" style="border-radius:12px 0 0 12px"><i class="bi bi-telephone"></i></span>
+                    <input asp-for="Phone" class="form-control" placeholder="03XX XXXXXXX" />
+                </div>
+                <span asp-validation-for="Phone" class="field-validation-error"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Resume" class="form-label"></label>
+                <label for="Resume" class="d-block p-4 text-center rounded-4" style="border:2px dashed #c7d2fe;background:#f8faff;cursor:pointer">
+                    <i class="bi bi-cloud-arrow-up fs-1 text-primary"></i>
+                    <div class="fw-semibold mt-1">Click to upload your resume</div>
+                    <small class="text-muted" id="resumeName">PDF only · max 2 MB</small>
+                </label>
+                <input asp-for="Resume" type="file" accept=".pdf" class="d-none" />
+                <span asp-validation-for="Resume" class="field-validation-error"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="CoverLetter" class="form-label"></label>
+                <textarea asp-for="CoverLetter" rows="5" class="form-control" placeholder="Tell the employer why you're a great fit for this role..."></textarea>
+                <span asp-validation-for="CoverLetter" class="field-validation-error"></span>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-end">
+                <a asp-action="Details" asp-route-id="@Model.JobId" class="btn btn-light px-4">Cancel</a>
+                <button class="btn btn-gradient px-5"><i class="bi bi-send me-1"></i>Submit Application</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,91 @@
+@model EmployerDashboardViewModel
+@{
+    ViewData["Title"] = "Employer Dashboard";
+}
+
+<div class="page-header">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h1 class="mb-1">Hello, @User.Identity?.Name 👋</h1>
+            <p class="mb-0">Manage your job postings and applicants.</p>
+        </div>
+        <a asp-controller="Jobs" asp-action="Create" class="btn btn-light btn-lg fw-bold text-primary"><i class="bi bi-plus-lg me-1"></i>Post a Job</a>
+    </div>
+</div>
+
+<div class="container overlap">
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card"><div class="ic ic-indigo"><i class="bi bi-briefcase"></i></div><div><h3>@Model.ActiveJobs</h3><p>Active Jobs</p></div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card"><div class="ic ic-pink"><i class="bi bi-people"></i></div><div><h3>@Model.TotalApplications</h3><p>Total Applications</p></div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card"><div class="ic ic-teal"><i class="bi bi-star"></i></div><div><h3>@Model.Shortlisted</h3><p>Shortlisted</p></div></div>
+        </div>
+    </div>
+
+    <div class="panel p-0 overflow-hidden">
+        <div class="p-4 pb-3 panel-title mb-0"><i class="bi bi-list-ul text-primary"></i> My Job Postings</div>
+        @if (!Model.Jobs.Any())
+        {
+            <div class="empty-state">
+                <i class="bi bi-briefcase"></i>
+                <h5 class="fw-bold mt-3">No jobs posted yet</h5>
+                <p class="text-muted">Post your first job and start receiving applications.</p>
+                <a asp-controller="Jobs" asp-action="Create" class="btn btn-gradient">Post a Job</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-modern">
+                    <thead>
+                        <tr><th>Job</th><th>Type</th><th>Posted</th><th>Applicants</th><th>Status</th><th class="text-end">Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var job in Model.Jobs)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="company-logo" style="width:42px;height:42px;font-size:.85rem;background:@UiHelper.LogoGradient(job.Company)">@UiHelper.Initials(job.Company)</div>
+                                        <div>
+                                            <a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.Id" class="fw-semibold text-reset">@job.Title</a>
+                                            <div class="small text-muted">@job.Company · @job.Location</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="tag tag-pink">@job.JobType</span></td>
+                                <td class="text-muted small">@job.PostedOn.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <a asp-action="Applicants" asp-route-id="@job.Id" class="btn btn-soft btn-sm">
+                                        <i class="bi bi-people me-1"></i>@job.Applications.Count
+                                    </a>
+                                </td>
+                                <td>
+                                    @if (job.IsActive)
+                                    {
+                                        <span class="badge-soft badge-soft-success">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-soft badge-soft-danger">Closed</span>
+                                    }
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a asp-controller="Jobs" asp-action="Edit" asp-route-id="@job.Id" class="btn btn-light btn-sm" title="Edit"><i class="bi bi-pencil"></i></a>
+                                    <form asp-controller="Jobs" asp-action="Delete" asp-route-id="@job.Id" method="post" class="d-inline"
+                                          onsubmit="return confirm('Delete this job and all its applications?');">
+                                        <button class="btn btn-light btn-sm text-danger" title="Delete"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

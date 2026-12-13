@@ -1,0 +1,183 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Find Your Dream Job";
+}
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="pill mb-4"><span class="dot">New</span> @Model.TotalJobs+ fresh openings this week</span>
+                <h1 class="mb-4">Launch your career with your <span class="text-gradient">first dream job</span></h1>
+                <p class="lead mb-5">HireHub connects talented freshers with top companies. Search jobs, apply in one click and track every application from a single dashboard.</p>
+
+                <form asp-controller="Jobs" asp-action="Index" method="get" class="search-box">
+                    <div class="row g-0 align-items-center">
+                        <div class="col-md">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input name="Keyword" class="form-control" placeholder="Job title or company" />
+                            </div>
+                        </div>
+                        <div class="col-auto divider d-none d-md-block"></div>
+                        <div class="col-md">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                                <input name="Location" class="form-control" placeholder="Lahore, Karachi, Remote..." list="cityList" autocomplete="off" />
+                            </div>
+                        </div>
+                        <div class="col-md-auto">
+                            <button class="btn btn-gradient w-100 px-4 py-3"><i class="bi bi-search me-2"></i>Search</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="popular-tags mt-4">
+                    <span class="text-muted small fw-semibold me-1">Popular:</span>
+                    <a asp-controller="Jobs" asp-action="Index" asp-route-Keyword="Developer">Developer</a>
+                    <a asp-controller="Jobs" asp-action="Index" asp-route-Location="Lahore">Lahore</a>
+                    <a asp-controller="Jobs" asp-action="Index" asp-route-Location="Karachi">Karachi</a>
+                    <a asp-controller="Jobs" asp-action="Index" asp-route-Location="Islamabad">Islamabad</a>
+                    <a asp-controller="Jobs" asp-action="Index" asp-route-JobType="Internship">Internship</a>
+                    <a asp-controller="Jobs" asp-action="Index" asp-route-Location="Remote">Remote</a>
+                    <a asp-controller="Jobs" asp-action="Index" asp-route-Category="Design">Design</a>
+                </div>
+            </div>
+
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="hero-visual">
+                    <div class="hero-blob"></div>
+                    <div class="hero-blob-icon"><i class="bi bi-person-workspace"></i></div>
+                    <div class="float-card one">
+                        <div class="ic ic-indigo"><i class="bi bi-briefcase-fill"></i></div>
+                        <div>@Model.TotalJobs Jobs <small>Live right now</small></div>
+                    </div>
+                    <div class="float-card two">
+                        <div class="ic ic-pink"><i class="bi bi-heart-fill"></i></div>
+                        <div>Shortlisted! <small>Junior .NET Developer</small></div>
+                    </div>
+                    <div class="float-card three">
+                        <div class="ic ic-teal"><i class="bi bi-building"></i></div>
+                        <div>@Model.TotalCompanies Companies <small>Hiring freshers</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<div class="container stats-strip">
+    <div class="row g-3">
+        <div class="col-6 col-lg-3">
+            <div class="stat-card"><div class="ic ic-indigo"><i class="bi bi-briefcase"></i></div><div><h3>@Model.TotalJobs</h3><p>Live Jobs</p></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card"><div class="ic ic-pink"><i class="bi bi-building"></i></div><div><h3>@Model.TotalCompanies</h3><p>Companies</p></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card"><div class="ic ic-teal"><i class="bi bi-people"></i></div><div><h3>@Model.TotalCandidates</h3><p>Candidates</p></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card"><div class="ic ic-amber"><i class="bi bi-lightning-charge"></i></div><div><h3>1-Click</h3><p>Easy Apply</p></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-tag mb-2">Categories</div>
+            <h2 class="section-title">Explore jobs by category</h2>
+        </div>
+        <div class="row g-4">
+            @foreach (var cat in Job.Categories)
+            {
+                Model.CategoryCounts.TryGetValue(cat, out var count);
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a class="category-card reveal" asp-controller="Jobs" asp-action="Index" asp-route-Category="@cat">
+                        <div class="ic"><i class="bi @UiHelper.CategoryIcon(cat)"></i></div>
+                        <h6>@cat</h6>
+                        <span>@count open position@(count == 1 ? "" : "s")</span>
+                    </a>
+                </div>
+            }
+            <div class="col-6 col-md-4 col-lg-3">
+                <a class="category-card reveal" asp-controller="Jobs" asp-action="Index">
+                    <div class="ic"><i class="bi bi-arrow-right"></i></div>
+                    <h6>View All</h6>
+                    <span>Browse every job</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= LATEST JOBS ================= -->
+<section class="section pt-0">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-3">
+            <div>
+                <div class="section-tag mb-2">Latest Openings</div>
+                <h2 class="section-title mb-0">Recently posted jobs</h2>
+            </div>
+            <a asp-controller="Jobs" asp-action="Index" class="btn btn-soft px-4">View all jobs <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+            @foreach (var job in Model.LatestJobs)
+            {
+                <div class="col-md-6 col-lg-4"><partial name="_JobCard" model="job" /></div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section pt-0">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-tag mb-2">How it works</div>
+            <h2 class="section-title">Get hired in 3 simple steps</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 reveal">
+                <div class="step-card">
+                    <div class="num"><i class="bi bi-person-plus"></i></div>
+                    <h5 class="fw-bold">Create an account</h5>
+                    <p class="text-muted">Sign up for free as a candidate or employer in less than a minute.</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="step-card">
+                    <div class="num"><i class="bi bi-search-heart"></i></div>
+                    <h5 class="fw-bold">Find the right job</h5>
+                    <p class="text-muted">Use smart filters for category, location, job type and experience.</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="step-card">
+                    <div class="num"><i class="bi bi-send-check"></i></div>
+                    <h5 class="fw-bold">Apply and track</h5>
+                    <p class="text-muted">Upload your resume, apply instantly and track your status live.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="container">
+    <div class="cta reveal">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h2 class="fw-bold mb-2">Are you hiring? Post your job for free.</h2>
+                <p class="text-white-50 mb-0">Reach hundreds of motivated freshers and manage every applicant from your dashboard.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a asp-controller="Jobs" asp-action="Create" class="btn btn-gradient btn-lg px-4">Post a Job <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container section">
+    <div class="panel empty-state mx-auto" style="max-width:560px">
+        <i class="bi bi-shield-lock"></i>
+        <h3 class="fw-bold mt-3">Access denied</h3>
+        <p class="text-muted">Your account type doesn't have permission to view this page.<br />
+            Employers post jobs; candidates apply for them.</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-gradient px-4">Go Home</a>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+@model Job
+@{
+    ViewData["Title"] = "Applicants - " + Model.Title;
+}
+
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a asp-action="Employer">Dashboard</a></li>
+                <li class="breadcrumb-item active">Applicants</li>
+            </ol>
+        </nav>
+        <h1 class="mb-1">@Model.Title</h1>
+        <p class="mb-0">@Model.Applications.Count applicant@(Model.Applications.Count == 1 ? "" : "s")</p>
+    </div>
+</div>
+
+<div class="container overlap">
+    <div class="panel p-0 overflow-hidden">
+        @if (!Model.Applications.Any())
+        {
+            <div class="empty-state">
+                <i class="bi bi-inbox"></i>
+                <h5 class="fw-bold mt-3">No applications yet</h5>
+                <p class="text-muted">Applications will appear here as soon as candidates apply.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-modern">
+                    <thead>
+                        <tr><th>Candidate</th><th>Phone</th><th>Applied</th><th>Resume</th><th>Status</th><th class="text-end">Update</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var a in Model.Applications.OrderByDescending(x => x.AppliedOn))
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <span class="avatar-sm" style="width:40px;height:40px">@UiHelper.Initials(a.Candidate!.FullName)</span>
+                                        <div>
+                                            <div class="fw-semibold">@a.Candidate.FullName</div>
+                                            <div class="small text-muted">@a.Candidate.Email</div>
+                                        </div>
+                                    </div>
+                                    @if (!string.IsNullOrWhiteSpace(a.CoverLetter))
+                                    {
+                                        <details class="small mt-2 text-muted" style="max-width:360px">
+                                            <summary class="text-primary" style="cursor:pointer">View cover letter</summary>
+                                            <div class="mt-1">@a.CoverLetter</div>
+                                        </details>
+                                    }
+                                </td>
+                                <td class="small">@a.Phone</td>
+                                <td class="small text-muted">@UiHelper.TimeAgo(a.AppliedOn)</td>
+                                <td><a href="@a.ResumePath" target="_blank" class="btn btn-soft btn-sm"><i class="bi bi-file-earmark-pdf me-1"></i>View</a></td>
+                                <td><span class="badge-soft @UiHelper.StatusBadge(a.Status)">@a.Status</span></td>
+                                <td class="text-end text-nowrap">
+                                    <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                        <input type="hidden" name="applicationId" value="@a.Id" />
+                                        <button name="status" value="@ApplicationStatus.Shortlisted" class="btn btn-sm btn-success" title="Shortlist"><i class="bi bi-check-lg"></i></button>
+                                        <button name="status" value="@ApplicationStatus.Rejected" class="btn btn-sm btn-outline-danger" title="Reject"><i class="bi bi-x-lg"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

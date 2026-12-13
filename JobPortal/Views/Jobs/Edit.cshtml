@@ -1,0 +1,19 @@
+@model Job
+@{
+    ViewData["Title"] = "Edit Job";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Edit job</h1>
+        <p class="mb-0">Update details for <strong>@Model.Title</strong>.</p>
+    </div>
+</div>
+
+<div class="container overlap" style="max-width:960px">
+    <partial name="_JobForm" model="Model" />
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,74 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div class="auth-wrap">
+    <div class="container" style="max-width:1000px">
+        <div class="auth-card">
+            <div class="row g-0">
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div class="auth-side">
+                        <h2 class="fw-bold mb-3">Start your journey</h2>
+                        <p class="opacity-75 mb-5">Join HireHub for free and connect with companies hiring freshers today.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-person-check-fill"></i> Candidates: find and apply for jobs</li>
+                            <li><i class="bi bi-building-fill-check"></i> Employers: post jobs and hire talent</li>
+                            <li><i class="bi bi-shield-lock-fill"></i> Your password is stored securely hashed</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="auth-form">
+                        <h3 class="fw-bold mb-1">Create your account</h3>
+                        <p class="text-muted mb-4">Already registered? <a asp-action="Login" class="fw-semibold">Login</a></p>
+
+                        <form asp-action="Register" method="post">
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 py-2 small"></div>
+
+                            <label class="form-label">I am a</label>
+                            <div class="row g-3 mb-3">
+                                <div class="col-6 role-option">
+                                    <input type="radio" asp-for="Role" value="@Roles.Candidate" id="roleCandidate" />
+                                    <label for="roleCandidate"><i class="bi bi-person-badge"></i>Job Seeker</label>
+                                </div>
+                                <div class="col-6 role-option">
+                                    <input type="radio" asp-for="Role" value="@Roles.Employer" id="roleEmployer" />
+                                    <label for="roleEmployer"><i class="bi bi-building"></i>Employer</label>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="FullName" class="form-label"></label>
+                                <input asp-for="FullName" class="form-control" placeholder="Your name or company name" />
+                                <span asp-validation-for="FullName" class="field-validation-error"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email" class="form-control" placeholder="you@example.com" />
+                                <span asp-validation-for="Email" class="field-validation-error"></span>
+                            </div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label asp-for="Password" class="form-label"></label>
+                                    <input asp-for="Password" class="form-control" />
+                                    <span asp-validation-for="Password" class="field-validation-error"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                                    <input asp-for="ConfirmPassword" class="form-control" />
+                                    <span asp-validation-for="ConfirmPassword" class="field-validation-error"></span>
+                                </div>
+                            </div>
+                            <button class="btn btn-gradient w-100 py-3">Create Account <i class="bi bi-arrow-right ms-1"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

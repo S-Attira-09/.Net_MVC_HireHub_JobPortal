@@ -1,0 +1,19 @@
+@model Job
+@{
+    ViewData["Title"] = "Post a Job";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Post a new job</h1>
+        <p class="mb-0">Fill in the details below to start receiving applications.</p>
+    </div>
+</div>
+
+<div class="container overlap" style="max-width:960px">
+    <partial name="_JobForm" model="Model" />
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

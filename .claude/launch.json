@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "jobportal", "runtimeExecutable": "dotnet", "runtimeArgs": ["run", "--project", "JobPortal", "--launch-profile", "http"], "port": 5227 }
+  ]
+}

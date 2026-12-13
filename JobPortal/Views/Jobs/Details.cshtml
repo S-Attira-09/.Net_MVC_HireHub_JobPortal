@@ -1,0 +1,118 @@
+@model Job
+@{
+    ViewData["Title"] = Model.Title;
+    var similar = ViewBag.SimilarJobs as List<Job> ?? new();
+    bool applied = ViewBag.AlreadyApplied == true;
+    var requirements = Model.Requirements.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Jobs</a></li>
+                <li class="breadcrumb-item active">@Model.Title</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container overlap">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <!-- Header card -->
+            <div class="panel mb-4">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <div class="company-logo lg" style="background:@UiHelper.LogoGradient(Model.Company)">@UiHelper.Initials(Model.Company)</div>
+                    <div class="flex-grow-1">
+                        <h2 class="fw-bold mb-1">@Model.Title</h2>
+                        <div class="text-muted"><i class="bi bi-building me-1"></i>@Model.Company &nbsp;·&nbsp; <i class="bi bi-geo-alt me-1"></i>@Model.Location</div>
+                    </div>
+                    @if (!Model.IsActive)
+                    {
+                        <span class="badge-soft badge-soft-danger">Closed</span>
+                    }
+                </div>
+                <div class="job-meta mt-4">
+                    <span class="tag tag-pink"><i class="bi bi-clock-history"></i>@Model.JobType</span>
+                    <span class="tag tag-primary"><i class="bi bi-mortarboard"></i>@Model.Experience</span>
+                    <span class="tag tag-green"><i class="bi @UiHelper.CategoryIcon(Model.Category)"></i>@Model.Category</span>
+                    <span class="tag"><i class="bi bi-calendar3"></i>Posted @UiHelper.TimeAgo(Model.PostedOn)</span>
+                </div>
+            </div>
+
+            <div class="panel mb-4">
+                <div class="panel-title"><i class="bi bi-file-text text-primary"></i> Job Description</div>
+                <p class="text-muted" style="line-height:1.8">@Model.Description</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title"><i class="bi bi-list-check text-primary"></i> Requirements</div>
+                <ul class="req-list list-unstyled mb-0">
+                    @foreach (var r in requirements)
+                    {
+                        <li>@r</li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="panel mb-4">
+                <div class="text-muted small">Salary</div>
+                <div class="fs-3 fw-bold text-gradient mb-3">@(Model.Salary ?? "Not disclosed")</div>
+
+                @if (!Model.IsActive)
+                {
+                    <button class="btn btn-light w-100 py-3" disabled>This job is closed</button>
+                }
+                else if (User.IsInRole(Roles.Employer))
+                {
+                    <div class="alert alert-info small rounded-3 mb-0"><i class="bi bi-info-circle me-1"></i>Log in as a candidate to apply.</div>
+                }
+                else if (applied)
+                {
+                    <button class="btn btn-success w-100 py-3" disabled><i class="bi bi-check2-circle me-1"></i>Already Applied</button>
+                }
+                else
+                {
+                    <a asp-action="Apply" asp-route-id="@Model.Id" class="btn btn-gradient w-100 py-3"><i class="bi bi-send me-1"></i>Apply Now</a>
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <p class="small text-muted text-center mt-2 mb-0">You'll need to log in as a candidate.</p>
+                    }
+                }
+            </div>
+
+            <div class="panel mb-4">
+                <div class="panel-title"><i class="bi bi-info-circle text-primary"></i> Job Overview</div>
+                <ul class="list-unstyled detail-list mb-0">
+                    <li><span>Company</span><strong>@Model.Company</strong></li>
+                    <li><span>Location</span><strong>@Model.Location</strong></li>
+                    <li><span>Job Type</span><strong>@Model.JobType</strong></li>
+                    <li><span>Experience</span><strong>@Model.Experience</strong></li>
+                    <li><span>Posted</span><strong>@Model.PostedOn.ToString("dd MMM yyyy")</strong></li>
+                    <li><span>Applicants</span><strong>@Model.Applications.Count</strong></li>
+                </ul>
+            </div>
+
+            @if (similar.Any())
+            {
+                <div class="panel">
+                    <div class="panel-title"><i class="bi bi-stars text-primary"></i> Similar Jobs</div>
+                    @foreach (var s in similar)
+                    {
+                        <a asp-action="Details" asp-route-id="@s.Id" class="d-flex gap-3 align-items-center py-2 text-reset">
+                            <div class="company-logo" style="width:42px;height:42px;font-size:.85rem;background:@UiHelper.LogoGradient(s.Company)">@UiHelper.Initials(s.Company)</div>
+                            <div>
+                                <div class="fw-semibold">@s.Title</div>
+                                <small class="text-muted">@s.Company · @s.Location</small>
+                            </div>
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

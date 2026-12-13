@@ -1,0 +1,29 @@
+@model Job
+
+<div class="job-card reveal">
+    <div class="d-flex align-items-start gap-3 mb-3">
+        <div class="company-logo" style="background:@UiHelper.LogoGradient(Model.Company)">@UiHelper.Initials(Model.Company)</div>
+        <div class="flex-grow-1">
+            <h5>
+                <a asp-controller="Jobs" asp-action="Details" asp-route-id="@Model.Id" class="stretched-link text-reset">@Model.Title</a>
+            </h5>
+            <div class="company">@Model.Company</div>
+        </div>
+        <span class="tag tag-pink">@Model.JobType</span>
+    </div>
+
+    <div class="job-meta mb-3">
+        <span class="tag"><i class="bi bi-geo-alt"></i>@Model.Location</span>
+        <span class="tag tag-primary"><i class="bi bi-mortarboard"></i>@Model.Experience</span>
+        <span class="tag tag-green"><i class="bi @UiHelper.CategoryIcon(Model.Category)"></i>@Model.Category</span>
+    </div>
+
+    <p class="text-muted small mb-4 flex-grow-1">
+        @(Model.Description.Length > 110 ? Model.Description[..110] + "..." : Model.Description)
+    </p>
+
+    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+        <div class="salary">@(Model.Salary ?? "Not disclosed")</div>
+        <small class="text-muted"><i class="bi bi-clock me-1"></i>@UiHelper.TimeAgo(Model.PostedOn)</small>
+    </div>
+</div>

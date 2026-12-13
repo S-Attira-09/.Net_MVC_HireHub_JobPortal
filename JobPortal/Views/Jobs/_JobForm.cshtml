@@ -1,0 +1,72 @@
+@model Job
+@{
+    bool isEdit = Model.Id > 0;
+}
+
+<form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@(isEdit ? Model.Id : null)" method="post">
+    <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
+
+    <div class="panel mb-4">
+        <div class="panel-title"><i class="bi bi-briefcase text-primary"></i> Basic Information</div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Title" class="form-label">Job Title</label>
+                <input asp-for="Title" class="form-control" placeholder="e.g. Junior .NET Developer" />
+                <span asp-validation-for="Title" class="field-validation-error"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Company" class="form-label"></label>
+                <input asp-for="Company" class="form-control" placeholder="e.g. TechNova Solutions" />
+                <span asp-validation-for="Company" class="field-validation-error"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Location" class="form-label"></label>
+                <input asp-for="Location" class="form-control" placeholder="e.g. Lahore or Remote" list="cityList" autocomplete="off" />
+                <span asp-validation-for="Location" class="field-validation-error"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Salary" class="form-label">Salary</label>
+                <input asp-for="Salary" class="form-control" placeholder="e.g. Rs. 60,000 - 80,000 / month" />
+                <span asp-validation-for="Salary" class="field-validation-error"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Category" class="form-label"></label>
+                <select asp-for="Category" class="form-select" asp-items="@(new SelectList(Job.Categories))"></select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="JobType" class="form-label"></label>
+                <select asp-for="JobType" class="form-select" asp-items="@(new SelectList(Job.JobTypes))"></select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Experience" class="form-label"></label>
+                <select asp-for="Experience" class="form-select" asp-items="@(new SelectList(Job.ExperienceLevels))"></select>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel mb-4">
+        <div class="panel-title"><i class="bi bi-file-text text-primary"></i> Job Details</div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="5" placeholder="Describe the role, team and responsibilities..."></textarea>
+            <span asp-validation-for="Description" class="field-validation-error"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Requirements" class="form-label"></label>
+            <textarea asp-for="Requirements" class="form-control" rows="5" placeholder="Good knowledge of C#&#10;Basics of SQL&#10;Good communication skills"></textarea>
+            <span asp-validation-for="Requirements" class="field-validation-error"></span>
+        </div>
+        @if (isEdit)
+        {
+            <div class="form-check form-switch">
+                <input asp-for="IsActive" class="form-check-input" role="switch" />
+                <label asp-for="IsActive" class="form-check-label fw-semibold">Accepting applications</label>
+            </div>
+        }
+    </div>
+
+    <div class="d-flex gap-2 justify-content-end">
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-light px-4">Cancel</a>
+        <button class="btn btn-gradient px-5"><i class="bi bi-check2 me-1"></i>@(isEdit ? "Save Changes" : "Publish Job")</button>
+    </div>
+</form>
